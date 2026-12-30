@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 沁恒 CH343 (VID=0x1A86=6790, PID=0x55D3=21971) -->
+    <usb-device vendor-id="6790" product-id="21971" />
+    <!-- 沁恒 CH340/CH341 (PID=0x7523=29987) -->
+    <usb-device vendor-id="6790" product-id="29987" />
+    <!-- 沁恒 CH9102 (PID=0x55D4=21972) -->
+    <usb-device vendor-id="6790" product-id="21972" />
+    <!-- 沁恒 CH34x 通用回退 -->
+    <usb-device vendor-id="6790" />
+    <!-- Silicon Labs CP210x -->
+    <usb-device vendor-id="4292" />
+    <!-- FTDI -->
+    <usb-device vendor-id="1027" />
+</resources>
