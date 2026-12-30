@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:text="Gemini 文本/代码 → 麒麟 V10（支持中英文与代码无损传输）"
+            android:text="GOA输出源 → 通用Linux（支持多场景中英文与代码无损传输）"
             android:textColor="#666666"
             android:textSize="12sp" />
 
@@ -162,7 +162,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="Base64 通道（推荐：配合麒麟端接收脚本，100%无损）"
+                        android:text="Base64 通道（推荐：配合通用Linux接收脚本，100%无损）"
                         android:textSize="13sp" />
 
                     <RadioButton
@@ -225,7 +225,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="麒麟命令"
+                android:text="Linux命令"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -234,7 +234,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:hint="粘贴或从 Gemini 分享文字/代码到这里...">
+            android:hint="粘贴或从 GOA输出源 分享文字/代码到这里...">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etContent"

@@ -156,11 +156,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnCopyKylinCmd.setOnClickListener {
-            val cmd = "while true; do echo '>>> 等待手机传输...'; base64 -d | xclip -selection clipboard && echo '✅ 已写入剪贴板'; done"
+            val cmd = "while true; do echo '>>> 等待发送端传输...'; base64 -d | xclip -selection clipboard && echo '✅ 已写入剪贴板'; done"
             val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            cm.setPrimaryClip(ClipData.newPlainText("Kylin Receiver Cmd", cmd))
-            Toast.makeText(this, "已复制麒麟 V10 接收命令到手机剪贴板", Toast.LENGTH_SHORT).show()
-            appendLog("麒麟终端命令: $cmd")
+            cm.setPrimaryClip(ClipData.newPlainText("Linux Receiver Cmd", cmd))
+            Toast.makeText(this, "已复制通用Linux接收命令到手机剪贴板", Toast.LENGTH_SHORT).show()
+            appendLog("通用Linux终端命令: $cmd")
         }
 
         binding.btnSend.setOnClickListener {
@@ -189,7 +189,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * 处理从 Gemini 等应用通过系统“分享”菜单传入的文本
+     * 处理从 GOA输出源 或其他应用通过系统“分享”菜单传入的文本
      */
     private fun handleIncomingShareIntent(intent: Intent?) {
         if (intent?.action == Intent.ACTION_SEND && intent.type == "text/plain") {

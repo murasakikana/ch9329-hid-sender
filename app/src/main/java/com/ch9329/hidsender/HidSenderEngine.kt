@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets
 class HidSenderEngine(private val usbManager: UsbSerialManager) {
 
     enum class SendMode {
-        /** 配合麒麟 V10 终端 base64 -d | xclip 常驻脚本（最稳，100%无损） */
+        /** 配合通用Linux终端 base64 -d | xclip 常驻脚本（最稳，100%无损） */
         BASE64_STREAM,
 
         /** 自动先在终端敲入 base64 -d | xclip 命令，再敲入数据与 Ctrl+D */
@@ -92,7 +92,7 @@ class HidSenderEngine(private val usbManager: UsbSerialManager) {
             val info = queryChipInfo()
             if (info != null) {
                 if (!info.usbConnected) {
-                    onLog("⚠️ CH9329 提示另一端 USB 未连接电脑，请检查麒麟端接口")
+                    onLog("⚠️ CH9329 提示另一端 USB 未连接目标主机，请检查通用Linux端接口")
                 }
                 if (info.capsLockOn) {
                     onLog("检测到目标电脑 CapsLock 已开启，自动关闭...")
@@ -178,7 +178,7 @@ class HidSenderEngine(private val usbManager: UsbSerialManager) {
         // 发送 Ctrl+D 结束标准输入，触发 base64 -d 解码写入剪贴板
         delay(60)
         sendCtrlD(20L)
-        onLog("已发送 Ctrl+D 结束信号，麒麟 V10 剪贴板已就绪（直接 Ctrl+V 粘贴）")
+        onLog("已发送 Ctrl+D 结束信号，通用Linux剪贴板已就绪（直接 Ctrl+V 粘贴）")
     }
 
     private suspend fun sendDirectHidUnicode(
@@ -189,7 +189,7 @@ class HidSenderEngine(private val usbManager: UsbSerialManager) {
     ) {
         val codePoints = text.codePoints().toArray()
         val total = codePoints.size
-        onLog("纯 HID 盲打模式：共 $total 个字符（请确保麒麟 V10 当前处于英文输入法）")
+        onLog("纯 HID 盲打模式：共 $total 个字符（请确保通用Linux当前处于英文输入法）")
 
         for (i in codePoints.indices) {
             val cp = codePoints[i]
